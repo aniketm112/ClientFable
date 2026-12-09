@@ -278,7 +278,7 @@ export function Dialog({
       {open && (
         <motion.div
           key="overlay"
-          className="fixed inset-0 z-50 flex items-end justify-center bg-fg/30 p-4 backdrop-blur-[2px] sm:items-center"
+          className="fixed inset-0 z-50 flex items-end justify-center bg-fg/30 p-2 backdrop-blur-[2px] sm:items-center sm:p-4"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -291,14 +291,14 @@ export function Dialog({
             aria-modal
             aria-label={title}
             aria-describedby={description ? descriptionId : undefined}
-            className="flex max-h-[90vh] w-full flex-col overflow-hidden rounded-dialog bg-surface shadow-dialog"
+            className="flex max-h-[calc(100dvh-16px)] w-full max-w-[calc(100vw-16px)] flex-col overflow-hidden rounded-dialog bg-surface shadow-dialog sm:max-h-[90vh]"
             style={{ maxWidth: width }}
             initial={{ opacity: 0, y: 16, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.98 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
           >
-            <header className="flex items-start justify-between gap-4 px-6 pt-5">
+            <header className="flex items-start justify-between gap-4 px-4 pt-4 sm:px-6 sm:pt-5">
               <div>
                 <h2 className="text-[16px] font-semibold">{title}</h2>
                 {description && (
@@ -311,8 +311,8 @@ export function Dialog({
                 <X />
               </Button>
             </header>
-            <div className="scrollbar-thin overflow-y-auto px-6 py-5">{children}</div>
-            {footer && <footer className="flex items-center justify-end gap-2 border-t border-line px-6 py-4">{footer}</footer>}
+            <div className="scrollbar-thin overflow-y-auto px-4 py-4 sm:px-6 sm:py-5">{children}</div>
+            {footer && <footer className="flex flex-wrap items-center justify-end gap-2 border-t border-line px-4 py-3 sm:px-6 sm:py-4">{footer}</footer>}
           </motion.div>
         </motion.div>
       )}
@@ -353,7 +353,7 @@ export function Drawer({
             role="dialog"
             aria-modal
             aria-label={title}
-            className="absolute inset-y-2 right-2 flex w-[calc(100%-16px)] flex-col overflow-hidden rounded-dialog bg-surface shadow-dialog"
+            className="absolute inset-y-2 right-2 flex w-[calc(100%-16px)] max-w-[calc(100vw-16px)] flex-col overflow-hidden rounded-dialog bg-surface shadow-dialog"
             style={{ maxWidth: width }}
             initial={{ x: 40, opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
@@ -538,11 +538,11 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 export function PageHeader({ title, subtitle, actions }: { title: string; subtitle?: string; actions?: ReactNode }) {
   return (
     <div className="flex flex-wrap items-end justify-between gap-3">
-      <div>
-        <h1 className="text-[22px] font-semibold tracking-[-0.02em]">{title}</h1>
+      <div className="min-w-0 max-w-full">
+        <h1 className="text-balance text-[22px] font-semibold tracking-[-0.02em]">{title}</h1>
         {subtitle && <p className="mt-0.5 text-[13.5px] text-muted">{subtitle}</p>}
       </div>
-      {actions && <div className="flex items-center gap-2">{actions}</div>}
+      {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </div>
   )
 }

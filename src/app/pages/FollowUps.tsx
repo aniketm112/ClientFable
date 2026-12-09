@@ -60,7 +60,7 @@ export function FollowUps() {
   const overdueCount = items.filter((f) => !f.doneAt && f.dueAt < now).length
 
   return (
-    <div className="mx-auto max-w-[980px] p-5 sm:p-8">
+    <div className="mx-auto max-w-[980px] px-4 py-5 sm:p-8">
       <PageHeader
         title="Follow-ups"
         subtitle={data ? `${openCount} open${overdueCount ? ` · ${overdueCount} overdue` : ''}` : undefined}
@@ -172,7 +172,7 @@ export function FollowUps() {
       </div>
 
       <p className="mt-8 flex items-center gap-2 text-[12px] text-faint">
-        <Avatar name="LeadPilot" hue={235} size={18} />
+        <Avatar name="ClientFable" hue={235} size={18} />
         Completing a follow-up asks for nothing extra — add a counsellor note from the lead to keep the full history.
       </p>
 

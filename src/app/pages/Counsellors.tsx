@@ -24,7 +24,7 @@ export function Counsellors() {
   const totalOverdue = team.reduce((sum, c) => sum + c.overdueFollowUps, 0)
 
   return (
-    <div className="mx-auto max-w-[1180px] p-5 sm:p-8">
+    <div className="mx-auto max-w-[1180px] px-4 py-5 sm:p-8">
       <PageHeader
         title="Counsellors"
         subtitle={data ? `${team.filter((c) => c.active).length} active · ${totalLeads} assigned enquiries · ${totalOverdue} overdue follow-ups` : undefined}

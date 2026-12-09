@@ -12,7 +12,6 @@ import {
   Menu as MenuIcon,
   MessageCircle,
   Search,
-  Send,
   Settings,
   ShieldCheck,
   Sparkles,
@@ -25,6 +24,8 @@ import { NavLink, Outlet, useLocation } from 'react-router'
 
 import { useMe, useWorkspaceConfig } from '../lib/api'
 import { cx } from '../lib/cx'
+import { BRAND } from '../lib/brand'
+import { BrandLockup, BrandMark } from './Brand'
 import { CommandPalette } from './CommandPalette'
 import { Avatar } from './ui'
 
@@ -80,6 +81,14 @@ export function Shell() {
 
   useEffect(() => setMobileOpen(false), [location.pathname])
 
+  // Keep the page behind the mobile drawer from scrolling while it is open.
+  useEffect(() => {
+    if (!mobileOpen) return
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => { document.body.style.overflow = prev }
+  }, [mobileOpen])
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -95,12 +104,10 @@ export function Shell() {
 
   const sidebar = (
     <div className="flex h-full flex-col px-3 py-3">
-      <div className="flex items-center gap-2.5 px-2">
-        <span className="grid size-8 place-items-center rounded-[10px] bg-fg text-white">
-          <Send className="size-4" />
-        </span>
+      <div className="flex min-w-0 items-center gap-2.5 px-2">
+        <BrandMark imgClassName="size-9" />
         <span className="min-w-0">
-          <span className="block truncate text-[14px] font-semibold leading-tight tracking-tight">LeadPilot AI</span>
+          <span className="block truncate text-[15px] font-bold leading-tight tracking-tight text-navy">{BRAND.name}</span>
           <span className="flex items-center gap-1 truncate text-[11.5px] text-faint">
             <span className="truncate">{me?.workspace.name ?? 'Admissions CRM'}</span>
             {me?.workspace.mode === 'demo' && (
@@ -167,21 +174,22 @@ export function Shell() {
     <div className="flex h-full">
       <aside className="hidden w-[236px] shrink-0 lg:block">{sidebar}</aside>
 
-      {/* Mobile top bar */}
-      <div className="fixed inset-x-0 top-0 z-30 flex h-12 items-center justify-between border-b border-line bg-bg/90 px-3 backdrop-blur lg:hidden">
-        <button type="button" aria-label="Open menu" onClick={() => setMobileOpen(true)} className="grid size-9 place-items-center rounded-control">
+      {/* Mobile top bar: menu button, then brand, then search. The wordmark
+          hides on very narrow screens so nothing overlaps. */}
+      <div className="fixed inset-x-0 top-0 z-30 flex h-12 items-center gap-2 border-b border-line bg-bg/90 px-3 backdrop-blur lg:hidden">
+        <button type="button" aria-label="Open menu" aria-expanded={mobileOpen} onClick={() => setMobileOpen(true)} className="grid size-10 shrink-0 place-items-center rounded-control">
           <MenuIcon className="size-5" />
         </button>
-        <span className="text-[14px] font-semibold">LeadPilot AI</span>
-        <button type="button" aria-label="Search" onClick={() => setPaletteOpen(true)} className="grid size-9 place-items-center rounded-control">
+        <BrandLockup tone="light" symbolClassName="size-8" className="min-w-0 flex-1 justify-center" />
+        <button type="button" aria-label="Search" onClick={() => setPaletteOpen(true)} className="grid size-10 shrink-0 place-items-center rounded-control">
           <Search className="size-5" />
         </button>
       </div>
       {mobileOpen && (
         <div className="fixed inset-0 z-40 lg:hidden" onClick={() => setMobileOpen(false)}>
           <div className="absolute inset-0 bg-fg/20" />
-          <aside className="absolute inset-y-0 left-0 w-[280px] bg-bg shadow-dialog" onClick={(e) => e.stopPropagation()}>
-            <button type="button" aria-label="Close menu" onClick={() => setMobileOpen(false)} className="absolute right-3 top-3 grid size-9 place-items-center rounded-control">
+          <aside className="absolute inset-y-0 left-0 w-[min(280px,calc(100vw-48px))] bg-bg shadow-dialog" onClick={(e) => e.stopPropagation()}>
+            <button type="button" aria-label="Close menu" onClick={() => setMobileOpen(false)} className="absolute right-3 top-3 z-10 grid size-10 place-items-center rounded-control">
               <X className="size-5" />
             </button>
             {sidebar}

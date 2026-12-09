@@ -1,0 +1,13 @@
+{
+  "name": "ClientFable",
+  "short_name": "ClientFable",
+  "description": "ClientFable helps coaching institutes manage enquiries, counsellors, follow-ups and approved admission answers.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0C1A30",
+  "theme_color": "#0C1A30",
+  "icons": [
+    { "src": "/brand/app-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/brand/app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

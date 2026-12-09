@@ -14,7 +14,7 @@ export function Companies() {
   const navigate = useNavigate()
 
   return (
-    <div className="mx-auto max-w-[1200px] p-5 sm:p-8">
+    <div className="mx-auto max-w-[1200px] px-4 py-5 sm:p-8">
       <PageHeader
         title="Companies"
         subtitle={data ? `${data.items.length} ${data.items.length === 1 ? 'company' : 'companies'}` : undefined}

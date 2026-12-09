@@ -2,6 +2,8 @@ import { motion } from 'motion/react'
 import { ArrowRight, Database } from 'lucide-react'
 
 import { Avatar } from '../components/ui'
+import { BrandLockup } from '../components/Brand'
+import { BRAND } from '../lib/brand'
 
 // Shown when /api/me returns 401. Sign-in is a plain link to the SDK route; the
 // Worker (not this page) decides who is signed in.
@@ -10,16 +12,8 @@ export function SignIn() {
   return (
     <div className="grid h-full lg:grid-cols-2">
       <div className="flex flex-col justify-between p-8 sm:p-12">
-        <div className="flex items-center gap-2.5">
-          <span className="grid size-8 place-items-center rounded-[10px] bg-fg text-white">
-            <svg viewBox="0 0 24 24" className="size-4.5" fill="currentColor" aria-hidden>
-              <circle cx="9" cy="9" r="3.2" />
-              <path d="M3.5 19c.8-3.6 3.2-5.5 5.5-5.5s4.7 1.9 5.5 5.5z" />
-              <circle cx="17" cy="8" r="2.2" />
-              <path d="M14 14.5c.5-2 1.8-3 3-3s2.5 1 3 3z" />
-            </svg>
-          </span>
-          <span className="text-[15px] font-semibold tracking-tight">LeadPilot AI</span>
+        <div className="flex min-w-0 items-center gap-2.5">
+          <BrandLockup tone="light" symbolClassName="size-9" wordmark="always" />
         </div>
 
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }} className="max-w-sm">
@@ -27,7 +21,7 @@ export function SignIn() {
           <p className="mt-3 text-[15px] leading-relaxed text-muted">Leads, counsellors, follow-ups and approved admission answers for your coaching institute. Sign in to open your admissions desk.</p>
           <a
             href={`/auth/freebuff/signin?returnTo=${returnTo}`}
-            className="mt-8 inline-flex h-11 items-center gap-2 rounded-control bg-fg px-5 text-[14px] font-medium text-white transition-colors hover:bg-[#26262c]"
+            className="mt-8 inline-flex h-11 items-center gap-2 rounded-control bg-navy px-5 text-[14px] font-medium text-white transition-colors hover:bg-[#16294a]"
           >
             <span className="grid size-5 place-items-center rounded-[6px] bg-white text-[11px] font-bold text-fg">F</span>
             Sign in with Freebuff
@@ -36,11 +30,11 @@ export function SignIn() {
           <p className="mt-4 text-[12.5px] text-faint">Uses your Freebuff account. Nothing to install and no passwords to remember.</p>
         </motion.div>
 
-        <p className="text-[12.5px] text-faint">© {new Date().getFullYear()} LeadPilot AI · demo workspace</p>
+        <p className="text-[12.5px] text-faint">© {new Date().getFullYear()} {BRAND.name} · Admissions CRM</p>
       </div>
 
       <div className="relative hidden overflow-hidden bg-bg lg:block">
-        <div className="absolute inset-0 bg-[radial-gradient(60%_50%_at_70%_30%,rgb(90_85_222/0.12),transparent),radial-gradient(40%_40%_at_20%_80%,rgb(29_154_102/0.1),transparent)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(60%_50%_at_70%_30%,rgb(42_106_191/0.14),transparent),radial-gradient(40%_40%_at_20%_80%,rgb(29_154_102/0.1),transparent)]" />
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
@@ -96,7 +90,7 @@ export function PendingAccess({ message }: { message: string }) {
         <h1 className="mt-4 text-[20px] font-semibold tracking-tight">Access pending</h1>
         <p className="mt-2 text-[14px] leading-relaxed text-muted">{message}</p>
         <p className="mt-4 text-[13px] text-faint">
-          LeadPilot workspaces are created by the platform administrator. Once your business is set up, the email you signed in with will be invited as its Business Admin.
+          ClientFable workspaces are created by the platform administrator. Once your business is set up, the email you signed in with will be invited as its Business Admin.
         </p>
         <form method="post" action="/auth/freebuff/signout" className="mt-5">
           <input type="hidden" name="returnTo" value="/" />

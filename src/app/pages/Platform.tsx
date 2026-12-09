@@ -6,6 +6,8 @@ import { Link } from 'react-router'
 import { Badge, Button, Card, EmptyState, Field, Input, Select, Skeleton, useToast } from '../components/ui'
 import { Dialog } from '../components/ui'
 import { activeWorkspaceId, api, selectWorkspace, useMe } from '../lib/api'
+import { BrandLockup } from '../components/Brand'
+import { BRAND } from '../lib/brand'
 import { WORKSPACE_INDUSTRIES, type WorkspaceStatus } from '../../shared/types'
 
 interface Overview {
@@ -131,11 +133,12 @@ export function Platform() {
     <main className="min-h-full bg-bg">
       <header className="border-b border-line bg-surface">
         <div className="mx-auto flex max-w-[1180px] flex-wrap items-center gap-3 px-5 py-3 sm:px-8">
-          <span className="grid size-8 place-items-center rounded-[10px] bg-fg text-white">
-            <ShieldCheck className="size-4" />
+          <BrandLockup tone="light" symbolClassName="size-9" wordmark="always" />
+          <span className="hidden shrink-0 items-center gap-1 rounded-full bg-accent-soft px-2 py-0.5 text-[11px] font-semibold text-accent sm:inline-flex">
+            <ShieldCheck className="size-3.5" /> Platform
           </span>
           <div className="min-w-0">
-            <p className="text-[14px] font-semibold leading-tight">LeadPilot Platform</p>
+            <p className="text-[14px] font-semibold leading-tight">Platform administration</p>
             <p className="truncate text-[11.5px] text-faint">Super admin · {me?.user.email ?? me?.user.name ?? 'signed in'}</p>
           </div>
           <div className="ml-auto flex items-center gap-2">
@@ -156,11 +159,11 @@ export function Platform() {
         </div>
       </header>
 
-      <div className="mx-auto max-w-[1180px] p-5 sm:p-8">
+      <div className="mx-auto max-w-[1180px] px-4 py-5 sm:p-8">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h1 className="text-[24px] font-semibold tracking-tight">Platform overview</h1>
-            <p className="mt-1 text-[13px] text-muted">Every business on this LeadPilot installation. Billing is not connected, so revenue is not reported.</p>
+            <p className="mt-1 text-[13px] text-muted">Every business on this {BRAND.name} installation. Billing is not connected, so revenue is not reported.</p>
           </div>
           <Button variant="primary" onClick={() => setCreating(true)}>
             <Plus /> New business

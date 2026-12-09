@@ -143,7 +143,7 @@ export function Settings() {
       const url = URL.createObjectURL(blob)
       const link = document.createElement('a')
       link.href = url
-      link.download = `leadpilot-backup-${new Date().toISOString().slice(0, 10)}.json`
+      link.download = `clientfable-backup-${new Date().toISOString().slice(0, 10)}.json`
       link.click()
       URL.revokeObjectURL(url)
       toast('Backup downloaded')
@@ -157,7 +157,7 @@ export function Settings() {
   const entries = (kb?.items ?? []).filter((entry) => entry.status === 'approved')
 
   return (
-    <div className="mx-auto max-w-[760px] p-5 sm:p-8">
+    <div className="mx-auto max-w-[760px] px-4 py-5 sm:p-8">
       <PageHeader title="Settings" subtitle="Institute profile, approved answers and workspace data." />
 
       <section className="mt-8">
@@ -199,7 +199,7 @@ export function Settings() {
           </Button>
         </form>
         <p className="mt-2 text-[12.5px] text-faint">
-          Shown across LeadPilot AI. Courses, fees, counsellors and approved answers are managed in the{' '}
+          Shown across ClientFable. Courses, fees, counsellors and approved answers are managed in the{' '}
           <Link to="/setup" className="font-medium text-accent hover:underline">
             setup checklist
           </Link>
@@ -572,7 +572,7 @@ export function Settings() {
         onConfirm={() => reset.mutate(undefined)}
         loading={reset.isPending}
         title="Restore sample data?"
-        description="Everything in the workspace is replaced with the fictional LeadPilot demo set. Existing records are discarded."
+        description="Everything in the workspace is replaced with the fictional ClientFable demo set. Existing records are discarded."
         confirmLabel="Restore"
         requireText="RESET"
       />

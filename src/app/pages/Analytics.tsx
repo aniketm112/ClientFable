@@ -24,7 +24,7 @@ function exportCsv(data: AnalyticsData, config: WorkspaceConfig) {  // Same figu
   const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }))
   const link = document.createElement('a')
   link.href = url
-  link.download = 'leadpilot-analytics.csv'
+  link.download = 'clientfable-analytics.csv'
   link.click()
   URL.revokeObjectURL(url)
 }
@@ -37,7 +37,7 @@ export function Analytics() {
   const cap = (value: string) => value.charAt(0).toUpperCase() + value.slice(1)
 
   return (
-    <div className="mx-auto max-w-[1280px] p-5 sm:p-8">
+    <div className="mx-auto max-w-[1280px] px-4 py-5 sm:p-8">
       <PageHeader
         title="Analytics"
         subtitle="Where enquiries come from, how they convert and who is closing them."

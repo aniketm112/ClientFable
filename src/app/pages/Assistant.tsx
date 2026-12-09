@@ -66,7 +66,7 @@ export function Assistant() {
   const categories = [...new Set((kb?.items ?? []).map((entry) => entry.category))]
 
   return (
-    <div className="mx-auto max-w-[1180px] p-5 sm:p-8">
+    <div className="mx-auto max-w-[1180px] px-4 py-5 sm:p-8">
       <PageHeader
         title="AI assistant"
         subtitle="Draft answers to common admission questions from your approved knowledge base."

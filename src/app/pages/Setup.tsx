@@ -115,7 +115,7 @@ export function Setup() {
 
   if (isLoading || !data) {
     return (
-      <div className="mx-auto max-w-[880px] p-5 sm:p-8">
+      <div className="mx-auto max-w-[880px] px-4 py-5 sm:p-8">
         <Skeleton className="h-10 w-64" />
         <Skeleton className="mt-4 h-64 rounded-card" />
       </div>
@@ -134,7 +134,7 @@ export function Setup() {
   ]
 
   return (
-    <div className="mx-auto max-w-[880px] p-5 sm:p-8">
+    <div className="mx-auto max-w-[880px] px-4 py-5 sm:p-8">
       <PageHeader
         title="Set up your workspace"
         subtitle={

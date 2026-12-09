@@ -29,7 +29,7 @@ export function Billing() {
   if (!data) {
     const status = error instanceof ApiError ? error.status : undefined
     return (
-      <div className="mx-auto max-w-[900px] p-5 sm:p-8">
+      <div className="mx-auto max-w-[900px] px-4 py-5 sm:p-8">
         <PageHeader title="Plan & usage" subtitle="What this workspace can use this month, and how close it is to its limits." />
         <Card className="mt-6 p-5">
           <h2 className="text-[15px] font-semibold">Plan details are restricted for your role</h2>
@@ -47,7 +47,7 @@ export function Billing() {
   }
 
   return (
-    <div className="mx-auto max-w-[900px] p-5 sm:p-8">
+    <div className="mx-auto max-w-[900px] px-4 py-5 sm:p-8">
       <PageHeader title="Plan & usage" subtitle="What this workspace can use this month, and how close it is to its limits." />
 
       <Card className="mt-6 p-5">

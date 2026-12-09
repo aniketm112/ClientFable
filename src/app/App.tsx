@@ -2,6 +2,8 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router'
 
 import { Shell } from './components/Shell'
+import { BrandMark } from './components/Brand'
+import { BRAND } from './lib/brand'
 import { Spinner, ToastProvider } from './components/ui'
 import { ApiError, useMe } from './lib/api'
 import { Analytics } from './pages/Analytics'
@@ -35,8 +37,11 @@ function Gate() {
   const location = useLocation()
   if (me.isLoading) {
     return (
-      <div className="grid h-full place-items-center">
-        <Spinner />
+      <div className="grid h-full place-items-center" role="status" aria-label={`Loading ${BRAND.name}`}>
+        <div className="flex flex-col items-center gap-3">
+          <BrandMark tone="light" imgClassName="size-12" />
+          <Spinner />
+        </div>
       </div>
     )
   }

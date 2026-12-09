@@ -34,7 +34,7 @@ export function Contacts() {
   const totalPages = data ? Math.max(1, Math.ceil(data.total / data.pageSize)) : 1
 
   return (
-    <div className="mx-auto max-w-[1200px] p-5 sm:p-8">
+    <div className="mx-auto max-w-[1200px] px-4 py-5 sm:p-8">
       <PageHeader
         title="Contacts"
         subtitle={data ? `${data.total} ${data.total === 1 ? 'person' : 'people'}` : undefined}

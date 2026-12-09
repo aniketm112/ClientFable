@@ -16,8 +16,12 @@
   --color-muted: #6a6a76;
   /* WCAG AA: faint stays >=4.5:1 on bg (#f5f5f7), white and surface-2. */
   --color-faint: #6b6b76;
-  --color-accent: #5a55de;
-  --color-accent-soft: #eeedfc;
+  /* ClientFable brand: deep navy primary, complementary blue accent. */
+  --color-navy: #0c1a30;
+  --color-navy-dark: #0a1a30;
+  --color-brand-blue: #2a6abf;
+  --color-accent: #2a6abf;
+  --color-accent-soft: #e8f1fd;
   /* WCAG AA on success-soft (#e5f6ed): 4.76:1. */
   --color-success: #147a53;
   --color-success-soft: #e5f6ed;
@@ -85,6 +89,11 @@
   :focus-visible {
     outline: 2px solid color-mix(in srgb, var(--color-accent) 55%, transparent);
     outline-offset: 1px;
+  }
+  /* Narrow screens: keep page content clear of the fixed mobile header and
+     stop any single wide element from forcing horizontal page scroll. */
+  @media (max-width: 1023px) {
+    img, svg, video, canvas { max-width: 100%; }
   }
   ::selection {
     background: color-mix(in srgb, var(--color-accent) 22%, transparent);

@@ -33,7 +33,7 @@ export function Tasks() {
   const openCount = items.filter((t) => !t.doneAt).length
 
   return (
-    <div className="mx-auto max-w-[840px] p-5 sm:p-8">
+    <div className="mx-auto max-w-[840px] px-4 py-5 sm:p-8">
       <PageHeader
         title="Tasks"
         subtitle={data ? `${openCount} open` : undefined}

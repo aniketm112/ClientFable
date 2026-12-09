@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useParams } from 'react-router'
 
 import type { PublicFaqAnswer, PublicFaqPage } from '../../shared/types'
+import { BRAND } from '../lib/brand'
 
 type ChatMessage = { id: number; role: 'user' | 'bot'; text: string; matched?: boolean; guidance?: string | null; source?: string | null }
 
@@ -47,7 +48,7 @@ export function PublicFaq() {
   useEffect(() => {
     document.title = page ? `${page.business.name} · FAQs` : 'FAQs'
     return () => {
-      document.title = 'LeadPilot AI'
+      document.title = BRAND.name
     }
   }, [page])
 
@@ -227,7 +228,7 @@ export function PublicFaq() {
         </section>
 
         <p className="mt-6 text-center text-[10.5px] text-faint">
-          Answers are provided by {page.business.name}. Powered by LeadPilot AI.
+          Answers are provided by {page.business.name}. Powered by ClientFable.
         </p>
       </main>
 

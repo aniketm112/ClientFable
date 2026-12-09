@@ -376,7 +376,7 @@ workspace.post('/workspace/restore', async (c) => {
   } catch (error) {
     const reason = error instanceof Error ? error.message : 'restore_failed'
     const messages: Record<string, string> = {
-      invalid_backup: 'That file is not a LeadPilot backup.',
+      invalid_backup: 'That file is not a ClientFable backup.',
       unsupported_backup_version: 'This backup version is not supported.',
       backup_workspace_mismatch: 'This backup belongs to a different workspace.',
       empty_backup: 'The backup contains no restorable records.',

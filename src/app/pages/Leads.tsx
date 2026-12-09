@@ -52,7 +52,7 @@ export function Leads() {
   const totalPages = data ? Math.max(1, Math.ceil(data.total / data.pageSize)) : 1
 
   return (
-    <div className="mx-auto max-w-[1280px] p-5 sm:p-8">
+    <div className="mx-auto max-w-[1280px] px-4 py-5 sm:p-8">
       <PageHeader
         title={title}
         subtitle={data ? `${data.total} ${data.total === 1 ? config.terminology.lead : config.terminology.leadPlural} in this workspace` : undefined}

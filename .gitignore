@@ -10,12 +10,10 @@ dist
 .DS_Store
 *.log
 
-# Local Freebuff configuration
+# Local-only files and sensitive material
+audit/
+BrandAssests/
 .freebuff/
-
-# Private encryption keys
 *.key
 *.pem
 age-identity*
-
-audit/

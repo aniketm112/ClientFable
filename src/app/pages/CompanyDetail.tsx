@@ -33,7 +33,7 @@ export function CompanyDetail() {
   const won = deals.filter((d) => d.stage === 'won')
 
   return (
-    <div className="mx-auto max-w-[1200px] p-5 sm:p-8">
+    <div className="mx-auto max-w-[1200px] px-4 py-5 sm:p-8">
       <Link to="/companies" className="inline-flex h-8 items-center gap-1.5 rounded-tile text-[13px] text-muted hover:text-fg">
         <ArrowLeft className="size-4" />
         Companies

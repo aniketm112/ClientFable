@@ -73,7 +73,7 @@ export function WhatsApp() {
   }
 
   return (
-    <div className="mx-auto max-w-[1180px] p-5 sm:p-8">
+    <div className="mx-auto max-w-[1180px] px-4 py-5 sm:p-8">
       <PageHeader
         title="WhatsApp"
         subtitle="Prepare official messages now; connect the WhatsApp Business API when your number is verified."

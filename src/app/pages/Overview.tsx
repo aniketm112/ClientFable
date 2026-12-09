@@ -52,7 +52,7 @@ export function Overview() {
     : []
 
   return (
-    <div className="mx-auto max-w-[1200px] p-5 sm:p-8">
+    <div className="mx-auto max-w-[1200px] px-4 py-5 sm:p-8">
       <PageHeader title={`${greeting}${first ? `, ${first}` : ''}`} subtitle="Here is where things stand across your pipeline." />
 
       <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">

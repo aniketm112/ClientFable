@@ -46,7 +46,7 @@ export function Dashboard() {
     : []
 
   return (
-    <div className="mx-auto max-w-[1280px] p-5 sm:p-8">
+    <div className="mx-auto max-w-[1280px] px-4 py-5 sm:p-8">
       <PageHeader
         title={`${greeting}${first ? `, ${first}` : ''}`}
         subtitle={new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })}
@@ -58,7 +58,7 @@ export function Dashboard() {
         }
       />
 
-      <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
+      <div className="mt-6 grid grid-cols-1 min-[360px]:grid-cols-2 gap-3 md:grid-cols-4">
         {isLoading || !data
           ? Array.from({ length: 8 }).map((_, i) => <Skeleton key={i} className="h-[104px] rounded-card" />)
           : kpis.map((kpi) => (
