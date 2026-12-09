@@ -1,0 +1,34 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "leadpilot-prod",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-09-29",
+  // The reviewed migration file must be applied deliberately. With these values
+  // no request can create or alter schema in production.
+  "vars": { "ENVIRONMENT": "production", "SCHEMA_AUTO_MIGRATE": "false" },
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./dist/client",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": true
+  },
+  // Production database created by the owner (Cloudflare D1). Local development
+  // keeps using wrangler.jsonc's local database, so the two never mix.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "leadpilot-prod-db",
+      "database_id": "32a89c9b-3dc1-4cab-9640-7f2389295100"
+    }
+  ],
+  // No R2 binding is configured because no production bucket exists yet. The
+  // app reports file storage as unavailable until one is bound as FILES.
+  //
+  // Production secrets are NOT in this file. Set them with `wrangler secret put`
+  // (see PRODUCTION-AUDIT.md): WHATSAPP_VERIFY_TOKEN, WHATSAPP_APP_SECRET,
+  // WHATSAPP_TOKEN_KEY, PLATFORM_ADMIN_EMAILS. Public auth values
+  // (FREEBUFF_CLIENT_ID, FREEBUFF_ISSUER, APP_ORIGIN) are injected by Freebuff
+  // Sites; for a direct Worker deploy they must be added as plain vars after the
+  // production auth client is registered.
+  "observability": { "enabled": true }
+}

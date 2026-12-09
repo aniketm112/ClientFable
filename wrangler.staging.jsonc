@@ -1,0 +1,16 @@
+{
+  // Disposable staging database. NEVER point this at leadpilot-prod-db.
+  // Local runs keep their own SQLite files under .wrangler/staging.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "leadpilot-staging",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-09-29",
+  "vars": { "ENVIRONMENT": "staging", "SCHEMA_AUTO_MIGRATE": "false" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "leadpilot-staging-db",
+      "database_id": "00000000-0000-4000-8000-000000000000"
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+# Nightly encrypted D1 export.
+#
+# PREPARED, NOT ACTIVE. This repository has no GitHub remote yet, so Actions is
+# not running anything. Committing this file does not create a backup by itself:
+# it needs a private repository, Actions enabled, and the two secrets + one
+# variable listed below. Until then, Time Travel (7 days on Workers Free) is the
+# only recovery mechanism. Setup instructions: BACKUP-AND-RESTORE.md §3.
+#
+# Required repository configuration (Settings -> Secrets and variables -> Actions)
+#   Secret   CLOUDFLARE_API_TOKEN   token with D1:Edit on this account
+#   Secret   CLOUDFLARE_ACCOUNT_ID  the account id from `npx wrangler whoami`
+#   Variable AGE_RECIPIENT          the public age recipient, e.g. age1...
+#
+# The matching age private key is generated once on the owner's machine
+# (`age-keygen -o leadpilot-backup.key`), stored offline, and never committed.
+# Without it the uploaded artifact is unrecoverable by design.
+#
+# Never echo a secret: the steps below print status, sizes and counts only.
+name: D1 encrypted backup
+
+on:
+  schedule:
+    # 02:15 UTC daily. Cloudflare Time Travel already covers the last 7 days;
+    # this keeps an off-platform copy for longer.
+    - cron: '15 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: d1-backup
+  cancel-in-progress: false
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      AGE_RECIPIENT: ${{ vars.AGE_RECIPIENT }}
+      # The reviewed schema has 24 tables. A dump with fewer is truncated, and a
+      # truncated dump must fail rather than be stored as a successful backup.
+      EXPECTED_TABLES: '24'
+    steps:
+      - name: Check required configuration
+        run: |
+          set -eu
+          [ -n "${CLOUDFLARE_API_TOKEN:-}" ] || { echo '::error::CLOUDFLARE_API_TOKEN secret is missing'; exit 1; }
+          [ -n "${CLOUDFLARE_ACCOUNT_ID:-}" ] || { echo '::error::CLOUDFLARE_ACCOUNT_ID secret is missing'; exit 1; }
+          [ -n "${AGE_RECIPIENT:-}" ] || { echo '::error::AGE_RECIPIENT variable is missing'; exit 1; }
+          # Catch a wrong or placeholder recipient before the export runs, so a
+          # typo cannot silently produce an unreadable artifact.
+          case "$AGE_RECIPIENT" in
+            age1[0-9a-z]*) ;;
+            *) echo '::error::AGE_RECIPIENT must be a public age recipient (age1...)'; exit 1 ;;
+          esac
+          echo "Configuration present (recipient prefix ${AGE_RECIPIENT%%1*}1…)."
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Install age
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y age
+          age --version
+
+      - name: Export the production database
+        run: |
+          set -eu
+          mkdir -p backup
+          STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
+          echo "STAMP=$STAMP" >> "$GITHUB_ENV"
+          FILE="backup/leadpilot-${STAMP}.sql"
+          npx wrangler d1 export leadpilot-prod-db \
+            --config wrangler.prod.jsonc \
+            --remote \
+            --output "$FILE" \
+            -y
+          # A truncated, empty or schema-less dump must fail the job.
+          test -s "$FILE"
+          # wrangler interleaves tables, so the raw dump is not replayable; make
+          # the artifact a file that can actually restore an empty database.
+          # Invoked through npm so the repository has one command surface; Bun is
+          # only the runtime for the script, never the dependency installer.
+          npm run --silent backup:reorder -- "$FILE" "${FILE%.sql}.restore.sql"
+          test -s "${FILE%.sql}.restore.sql"
+          TABLES="$(grep -c 'CREATE TABLE' "$FILE" || true)"
+          ROWS="$(grep -c 'INSERT INTO' "$FILE" || true)"
+          echo "tables=${TABLES} rows_with_data=${ROWS} bytes=$(wc -c < "$FILE")" | tee -a "$GITHUB_STEP_SUMMARY"
+          [ "$TABLES" -ge "${EXPECTED_TABLES}" ] || {
+            echo "::error::export contains ${TABLES} tables, expected at least ${EXPECTED_TABLES} — treating as failed"
+            exit 1
+          }
+          if [ "$ROWS" -eq 0 ]; then
+            # Legitimate for a database that has its schema but no rows yet. It is
+            # reported explicitly, never as a normal backup.
+            echo '::warning::export contains no rows (schema-only) — this is not a data backup'
+            echo '**Schema-only dump: 0 INSERT statements.**' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Encrypt and checksum
+        run: |
+          set -eu
+          RAW="backup/leadpilot-${STAMP}.sql"
+          FILE="backup/leadpilot-${STAMP}.restore.sql"
+          CIPHER="${RAW}.age"
+          age --encrypt --recipient "$AGE_RECIPIENT" --output "$CIPHER" "$FILE"
+          test -s "$CIPHER"
+          sha256sum "$CIPHER" > "${CIPHER}.sha256"
+          ( cd backup && sha256sum -c "$(basename "${CIPHER}.sha256")" )
+          shred --remove --zero "$RAW" "$FILE"
+          # Fail if plaintext survived: the uploaded artifact must be ciphertext only.
+          test ! -f "$RAW"
+          test ! -f "$FILE"
+          echo "ciphertext_bytes=$(wc -c < "$CIPHER")" | tee -a "$GITHUB_STEP_SUMMARY"
+          ls -l backup
+
+      - name: Upload encrypted backup
+        uses: actions/upload-artifact@v4
+        with:
+          name: d1-backup-${{ env.STAMP }}
+          path: |
+            backup/*.age
+            backup/*.sha256
+          retention-days: 90
+          if-no-files-found: error
+
+  # Restore drill is deliberately manual: the CI runner never holds the private
+  # key, so it cannot verify decryption or a restore. See BACKUP-AND-RESTORE.md
+  # §5–§6; never restore a production export into the production database.

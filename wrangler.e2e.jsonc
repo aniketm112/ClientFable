@@ -1,0 +1,24 @@
+{
+  // Disposable local configuration for endpoint tests (scripts/references-e2e.ts).
+  // It is never deployed: ENVIRONMENT is unset so the runtime auto-migrates its
+  // own throwaway D1, and auth falls back to loopback development identities.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "leadpilot-e2e",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-09-29",
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./dist/client",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "leadpilot-e2e-db",
+      "database_id": "00000000-0000-4000-8000-000000000000"
+    }
+  ],
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "leadpilot-e2e-files" }],
+  "observability": { "enabled": true }
+}
